@@ -12,8 +12,8 @@ export const defaultCallouts = {
   },
   itProblem: {
     title: 'Report an IT problem',
-    text: 'Something not working? Send us an email and we’ll get it sorted.',
-    email: 'andrew@squareintheair.com',
+    text: 'Something not working? Let us know and we’ll get it sorted.',
+    link: '#',
   },
 }
 
@@ -88,11 +88,11 @@ export const Callouts: GlobalConfig = {
           maxLength: 120,
         },
         {
-          name: 'email',
-          type: 'email',
+          name: 'link',
+          type: 'text',
           required: true,
-          defaultValue: defaultCallouts.itProblem.email,
-          admin: { description: 'Clicking the box opens a new email to this address.' },
+          defaultValue: defaultCallouts.itProblem.link,
+          admin: { description: 'Where the box goes, e.g. the IT problem form URL.' },
         },
       ],
     },

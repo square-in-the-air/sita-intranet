@@ -895,9 +895,9 @@ export interface Callout {
     title: string;
     text: string;
     /**
-     * Clicking the box opens a new email to this address.
+     * Where the box goes, e.g. the IT problem form URL.
      */
-    email: string;
+    link: string;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1073,7 +1073,7 @@ export interface CalloutsSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
-        email?: T;
+        link?: T;
       };
   updatedAt?: T;
   createdAt?: T;

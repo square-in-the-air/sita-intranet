@@ -146,7 +146,7 @@ export default async function HomePage() {
               <WhatsOn items={whatsOn} />
               <FeedbackLink href={feedback.link} title={feedback.title} text={feedback.text} />
               <FeedbackLink
-                href={`mailto:${itProblem.email}?subject=${encodeURIComponent('IT problem')}`}
+                href={itProblem.link}
                 title={itProblem.title}
                 text={itProblem.text}
                 variant="orange"
