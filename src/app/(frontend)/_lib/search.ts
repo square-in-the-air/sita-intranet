@@ -101,7 +101,7 @@ export async function search(query: string): Promise<SearchResult[]> {
     [
       { id: 'hr', section: 'hr', name: 'HR', panels: hrPanels },
       { id: 'finance', section: 'finance', name: 'Finance', panels: financePanels },
-      { id: 'resources', section: 'company', name: 'Company information', panels: resourcePanels },
+      { id: 'resources', section: 'company', name: 'Company', panels: resourcePanels },
     ] as const
   ).flatMap(({ id, section, name, panels }) =>
     (panels ?? []).flatMap((panel, p) =>
