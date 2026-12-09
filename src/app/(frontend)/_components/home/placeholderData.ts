@@ -11,7 +11,7 @@ export const quickLinks: QuickLink[] = [
   { label: 'Book holiday', href: '#' },
   { label: 'Prep a 1-2-1', href: '#' },
   { label: 'Send an invoice', href: '#' },
-  { label: 'Company resources', href: '/company-information' },
+  { label: 'Company resources', href: '/company' },
   { label: 'Access OneDrive', href: '#' },
   { label: 'Who’s off today?', href: '#' },
 ]

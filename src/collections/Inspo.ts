@@ -14,7 +14,7 @@ export const Inspo = buildPostCollection({
       required: true,
       admin: {
         description:
-          'Where the card goes when it’s clicked. A full URL (https://…) opens in a new tab, or use a Hub page such as /company-information. Inspo posts don’t have a page of their own.',
+          'Where the card goes when it’s clicked. A full URL (https://…) opens in a new tab, or use a Hub page such as /company. Inspo posts don’t have a page of their own.',
       },
     },
   ],

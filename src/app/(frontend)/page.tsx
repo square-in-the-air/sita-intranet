@@ -124,7 +124,7 @@ export default async function HomePage() {
               )}
             </section>
 
-            <CompanyObjective text={companyObjective} href="/company-information#objectives" />
+            <CompanyObjective text={companyObjective} href="/company#objectives" />
           </div>
 
           <aside className="dashboard__aside">

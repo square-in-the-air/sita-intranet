@@ -10,7 +10,7 @@ export const defaultQuickLinks = [
   { label: 'Book holiday', link: '#', style: 'default' },
   { label: 'Prep a 1-2-1', link: '#', style: 'default' },
   { label: 'Send an invoice', link: '#', style: 'default' },
-  { label: 'Company resources', link: '/company-information', style: 'default' },
+  { label: 'Company resources', link: '/company', style: 'default' },
   { label: 'Access OneDrive', link: '#', style: 'default' },
   { label: 'Who’s off today?', link: '#', style: 'default' },
 ]
@@ -60,7 +60,7 @@ export const QuickLinks: GlobalConfig = {
           name: 'link',
           type: 'text',
           required: true,
-          admin: { description: 'A page on the Hub (e.g. /company-information) or a full URL.' },
+          admin: { description: 'A page on the Hub (e.g. /company) or a full URL.' },
         },
         {
           name: 'style',
