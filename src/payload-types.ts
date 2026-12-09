@@ -719,7 +719,7 @@ export interface Finance {
   createdAt?: string | null;
 }
 /**
- * The sections and documents on the Resources page. Drag sections to reorder them, then save.
+ * The sections and documents on the Company information page. Drag sections to reorder them, then save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "resources".
