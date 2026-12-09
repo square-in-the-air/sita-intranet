@@ -146,7 +146,7 @@ export default async function HomePage() {
               <WhatsOn items={whatsOn} />
               <FeedbackLink href={feedback.link} title={feedback.title} text={feedback.text} />
               <FeedbackLink
-                href={itProblem.link}
+                href={itProblem.email}
                 title={itProblem.title}
                 text={itProblem.text}
                 variant="orange"

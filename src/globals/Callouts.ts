@@ -13,7 +13,7 @@ export const defaultCallouts = {
   itProblem: {
     title: 'Report an IT problem',
     text: 'Something not working? Let us know and we’ll get it sorted.',
-    link: '#',
+    email: '#',
   },
 }
 
@@ -88,10 +88,12 @@ export const Callouts: GlobalConfig = {
           maxLength: 120,
         },
         {
-          name: 'link',
+          // Stored name stays `email` so the existing database column keeps working (no migration).
+          name: 'email',
+          label: 'Link',
           type: 'text',
           required: true,
-          defaultValue: defaultCallouts.itProblem.link,
+          defaultValue: defaultCallouts.itProblem.email,
           admin: { description: 'Where the box goes, e.g. the IT problem form URL.' },
         },
       ],

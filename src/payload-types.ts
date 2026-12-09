@@ -897,7 +897,7 @@ export interface Callout {
     /**
      * Where the box goes, e.g. the IT problem form URL.
      */
-    link: string;
+    email: string;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1073,7 +1073,7 @@ export interface CalloutsSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
-        link?: T;
+        email?: T;
       };
   updatedAt?: T;
   createdAt?: T;
