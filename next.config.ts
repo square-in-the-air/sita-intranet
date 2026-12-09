@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The page used to live at /resources; keep old links and bookmarks working
+  async redirects() {
+    return [{ source: '/resources', destination: '/company-information', permanent: true }]
+  },
   images: {
     localPatterns: [
       {

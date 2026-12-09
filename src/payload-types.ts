@@ -275,7 +275,7 @@ export interface Inspo {
   id: number;
   title: string;
   /**
-   * Where the card goes when it’s clicked. A full URL (https://…) opens in a new tab, or use a Hub page such as /resources. Inspo posts don’t have a page of their own.
+   * Where the card goes when it’s clicked. A full URL (https://…) opens in a new tab, or use a Hub page such as /company-information. Inspo posts don’t have a page of their own.
    */
   link: string;
   /**
@@ -820,7 +820,7 @@ export interface QuickLink {
     | {
         label: string;
         /**
-         * A page on the Hub (e.g. /resources) or a full URL.
+         * A page on the Hub (e.g. /company-information) or a full URL.
          */
         link: string;
         style?: ('default' | 'highlight' | 'dark') | null;
