@@ -8,7 +8,7 @@ import type { Objective } from '../_components/Objectives'
 // Returns null while the page has no sections so the caller can show its placeholder.
 export async function getPanels(slug: 'hr' | 'finance' | 'resources'): Promise<LinkPanel[] | null> {
   const payload = await getPayload({ config: await config })
-  const page = await payload.findGlobal({ slug, depth: 2, select: { sections: true } })
+  const page = await payload.findGlobal({ slug, depth: 2 })
 
   if (!page.sections?.length) return null
 
@@ -31,11 +31,7 @@ export async function getObjectives(): Promise<{
   items: Objective[]
 } | null> {
   const payload = await getPayload({ config: await config })
-  const page = await payload.findGlobal({
-    slug: 'resources',
-    depth: 0,
-    select: { objectives: true, objectivesHeading: true, objectivesLabel: true },
-  })
+  const page = await payload.findGlobal({ slug: 'resources', depth: 0 })
 
   if (!page.objectives?.length) return null
 

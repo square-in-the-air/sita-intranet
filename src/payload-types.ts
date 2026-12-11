@@ -98,7 +98,6 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    'home-page': HomePage;
     hr: Hr;
     finance: Finance;
     resources: Resource;
@@ -110,7 +109,6 @@ export interface Config {
     callouts: Callout;
   };
   globalsSelect: {
-    'home-page': HomePageSelect<false> | HomePageSelect<true>;
     hr: HrSelect<false> | HrSelect<true>;
     finance: FinanceSelect<false> | FinanceSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
@@ -645,21 +643,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * The welcome text at the top of the homepage.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-page".
- */
-export interface HomePage {
-  id: number;
-  /**
-   * The short line shown under “Welcome”. Leave blank to use the default wording.
-   */
-  intro?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
  * The sections and documents on the HR page. Drag sections to reorder them, then save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -667,10 +650,6 @@ export interface HomePage {
  */
 export interface Hr {
   id: number;
-  /**
-   * The short paragraph shown under the page title. Leave blank to use the default wording.
-   */
-  intro?: string | null;
   sections?:
     | {
         title: string;
@@ -709,10 +688,6 @@ export interface Hr {
  */
 export interface Finance {
   id: number;
-  /**
-   * The short paragraph shown under the page title. Leave blank to use the default wording.
-   */
-  intro?: string | null;
   sections?:
     | {
         title: string;
@@ -751,10 +726,6 @@ export interface Finance {
  */
 export interface Resource {
   id: number;
-  /**
-   * The short paragraph shown under the page title. Leave blank to use the default wording.
-   */
-  intro?: string | null;
   objectivesHeading?: string | null;
   /**
    * Optional. Shown to the right of the heading.
@@ -933,20 +904,9 @@ export interface Callout {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "home-page_select".
- */
-export interface HomePageSelect<T extends boolean = true> {
-  intro?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "hr_select".
  */
 export interface HrSelect<T extends boolean = true> {
-  intro?: T;
   sections?:
     | T
     | {
@@ -971,7 +931,6 @@ export interface HrSelect<T extends boolean = true> {
  * via the `definition` "finance_select".
  */
 export interface FinanceSelect<T extends boolean = true> {
-  intro?: T;
   sections?:
     | T
     | {
@@ -996,7 +955,6 @@ export interface FinanceSelect<T extends boolean = true> {
  * via the `definition` "resources_select".
  */
 export interface ResourcesSelect<T extends boolean = true> {
-  intro?: T;
   objectivesHeading?: T;
   objectivesLabel?: T;
   objectives?:

@@ -22,7 +22,6 @@ import { Logo } from './globals/Logo'
 import { QuickLinks } from './globals/QuickLinks'
 import { Callouts } from './globals/Callouts'
 import { SocialLinks } from './globals/SocialLinks'
-import { HomePage } from './globals/HomePage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -52,7 +51,7 @@ export default buildConfig({
     },
   },
   collections: [Events, News, Inspo, Kudos, Users, Media, People],
-  globals: [HomePage, HR, Finance, Resources, Logo, Navigation, QuickLinks, SocialLinks, Ticker, Callouts],
+  globals: [HR, Finance, Resources, Logo, Navigation, QuickLinks, SocialLinks, Ticker, Callouts],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

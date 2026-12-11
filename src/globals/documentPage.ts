@@ -36,13 +36,6 @@ export const buildDocumentPage = ({ slug, label, path, objectives }: Options): G
     ],
   },
   fields: [
-    {
-      name: 'intro',
-      label: 'Intro text',
-      type: 'textarea',
-      maxLength: 400,
-      admin: { description: 'The short paragraph shown under the page title. Leave blank to use the default wording.' },
-    },
     ...(objectives
       ? [
           {
