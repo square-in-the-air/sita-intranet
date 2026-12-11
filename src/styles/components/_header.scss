@@ -5,6 +5,7 @@
   color: $color-white;
 
   .header__wrapper {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -120,8 +121,25 @@
       color: inherit;
       cursor: pointer;
 
+      // Hidden on wide screens unless the links don't all fit (see HeaderNav)
       @include md {
-        display: none;
+        &:not(.header__toggle--collapsed) {
+          display: none;
+        }
+      }
+    }
+
+    // Measures the width the links need on one row. Never visible.
+    .header__probe {
+      position: absolute;
+      visibility: hidden;
+      pointer-events: none;
+      display: flex;
+      gap: 24px;
+      white-space: nowrap;
+
+      @include lg {
+        gap: 28px;
       }
     }
 
@@ -159,20 +177,23 @@
         display: flex;
       }
 
+      // Links on one row when they all fit; otherwise the hamburger menu above is used
       @include md {
-        display: flex;
-        flex-direction: row;
-        order: 0;
-        flex: 0 1 auto;
-        justify-content: center;
-        gap: 24px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        margin-left: auto;
+        &:not(.header__nav--collapsed) {
+          display: flex;
+          flex-direction: row;
+          order: 0;
+          flex: 0 1 auto;
+          justify-content: center;
+          gap: 24px;
+          margin-left: auto;
+        }
       }
 
       @include lg {
-        gap: 28px;
+        &:not(.header__nav--collapsed) {
+          gap: 28px;
+        }
       }
     }
 
