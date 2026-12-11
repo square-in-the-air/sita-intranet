@@ -14,8 +14,8 @@
     @include md {
       flex-wrap: nowrap;
     }
-    min-height: 61px;
-    padding: 12px 0;
+    min-height: 80px;
+    padding: 16px 0;
 
     .header__logo-link {
       color: inherit;
@@ -24,14 +24,14 @@
 
     .header__logo-img {
       display: block;
-      height: 32px;
+      height: 48px;
       width: auto;
     }
 
     .header__logo-text {
       font-family: $font-display;
       font-weight: 400;
-      font-size: calc(20px * var(--fs-scale));
+      font-size: calc(30px * var(--fs-scale));
       letter-spacing: 0.05em;
     }
 
@@ -180,7 +180,7 @@
       flex: none;
       padding: 4px 0;
       color: inherit;
-      font-size: calc(11px * var(--fs-scale));
+      font-size: calc(14px * var(--fs-scale));
       line-height: 1.4;
       letter-spacing: 0.15em;
       text-transform: uppercase;

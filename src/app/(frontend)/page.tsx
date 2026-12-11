@@ -14,6 +14,7 @@ import { KudosCard } from './_components/home/KudosCard'
 import { QuickLinks } from './_components/home/QuickLinks'
 import { SearchBar } from './_components/home/SearchBar'
 import { toInspoItem, toKudosItem } from './_lib/posts'
+import { pageIntros } from './_components/pageIntros'
 import { SectionHeader } from './_components/home/SectionHeader'
 import { WhatsOn } from './_components/home/WhatsOn'
 import {
@@ -88,7 +89,10 @@ export default async function HomePage() {
 
       <section className="welcome">
         <div className="welcome__inner container">
-          <h1 className="welcome__title">Welcome</h1>
+          <div className="welcome__text">
+            <h1 className="welcome__title">Welcome</h1>
+            <p className="welcome__intro">{pageIntros.home}</p>
+          </div>
           <p className="welcome__date">{today}</p>
         </div>
       </section>
@@ -142,7 +146,7 @@ export default async function HomePage() {
             </section>
 
             <section>
-              <SectionHeader title={'What’s on'} linkLabel="All events" href="/whats-on" />
+              <SectionHeader title={'What’s on'} />
               <WhatsOn items={whatsOn} />
               <FeedbackLink href={feedback.link} title={feedback.title} text={feedback.text} />
               <FeedbackLink
