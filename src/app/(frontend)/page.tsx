@@ -14,7 +14,7 @@ import { KudosCard } from './_components/home/KudosCard'
 import { QuickLinks } from './_components/home/QuickLinks'
 import { SearchBar } from './_components/home/SearchBar'
 import { toInspoItem, toKudosItem } from './_lib/posts'
-import { pageIntros } from './_components/pageIntros'
+import { getIntro } from './_lib/getIntro'
 import { SectionHeader } from './_components/home/SectionHeader'
 import { WhatsOn } from './_components/home/WhatsOn'
 import {
@@ -80,6 +80,8 @@ export default async function HomePage() {
     timeZone: 'Europe/London',
   })
 
+  const homeIntro = await getIntro('home-page')
+
   // Falls back to the placeholder list until there are events/people to show
   const whatsOn = await getWhatsOnSummary(5)
 
@@ -91,7 +93,7 @@ export default async function HomePage() {
         <div className="welcome__inner container">
           <div className="welcome__text">
             <h1 className="welcome__title">Welcome</h1>
-            <p className="welcome__intro">{pageIntros.home}</p>
+            <p className="welcome__intro">{homeIntro}</p>
           </div>
           <p className="welcome__date">{today}</p>
         </div>
