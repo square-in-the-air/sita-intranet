@@ -5,6 +5,7 @@
   color: $color-white;
 
   .header__wrapper {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -14,8 +15,8 @@
     @include md {
       flex-wrap: nowrap;
     }
-    min-height: 61px;
-    padding: 12px 0;
+    min-height: 80px;
+    padding: 16px 0;
 
     .header__logo-link {
       color: inherit;
@@ -24,14 +25,14 @@
 
     .header__logo-img {
       display: block;
-      height: 32px;
+      height: 48px;
       width: auto;
     }
 
     .header__logo-text {
       font-family: $font-display;
       font-weight: 400;
-      font-size: calc(20px * var(--fs-scale));
+      font-size: calc(30px * var(--fs-scale));
       letter-spacing: 0.05em;
     }
 
@@ -120,8 +121,25 @@
       color: inherit;
       cursor: pointer;
 
+      // Hidden on wide screens unless the links don't all fit (see HeaderNav)
       @include md {
-        display: none;
+        &:not(.header__toggle--collapsed) {
+          display: none;
+        }
+      }
+    }
+
+    // Measures the width the links need on one row. Never visible.
+    .header__probe {
+      position: absolute;
+      visibility: hidden;
+      pointer-events: none;
+      display: flex;
+      gap: 24px;
+      white-space: nowrap;
+
+      @include lg {
+        gap: 28px;
       }
     }
 
@@ -159,20 +177,23 @@
         display: flex;
       }
 
+      // Links on one row when they all fit; otherwise the hamburger menu above is used
       @include md {
-        display: flex;
-        flex-direction: row;
-        order: 0;
-        flex: 0 1 auto;
-        justify-content: center;
-        gap: 24px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        margin-left: auto;
+        &:not(.header__nav--collapsed) {
+          display: flex;
+          flex-direction: row;
+          order: 0;
+          flex: 0 1 auto;
+          justify-content: center;
+          gap: 24px;
+          margin-left: auto;
+        }
       }
 
       @include lg {
-        gap: 28px;
+        &:not(.header__nav--collapsed) {
+          gap: 28px;
+        }
       }
     }
 
@@ -180,7 +201,7 @@
       flex: none;
       padding: 4px 0;
       color: inherit;
-      font-size: calc(11px * var(--fs-scale));
+      font-size: calc(14px * var(--fs-scale));
       line-height: 1.4;
       letter-spacing: 0.15em;
       text-transform: uppercase;
