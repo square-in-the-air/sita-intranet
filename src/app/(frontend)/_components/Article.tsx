@@ -2,7 +2,6 @@ import Link from 'next/link'
 import React from 'react'
 
 import { ArrowIcon } from './icons'
-import { askCommsHref } from './home/placeholderData'
 
 type Props = {
   title: string
@@ -71,11 +70,6 @@ export function Article({ title, author, date, image, gallery = [], backHref, ba
 
       <div className="article__content container">
         {children && <div className="article__body">{children}</div>}
-
-        <a href={askCommsHref} className="article__questions">
-          <span className="article__questions-title">Any questions?</span>
-          <span className="article__questions-text">Let us know, our door is always open.</span>
-        </a>
 
         <div className="article__back-bottom">
           <Link href={backHref} className="page-hero__back">

@@ -195,42 +195,4 @@
       margin-top: 56px;
     }
   }
-
-  // Yellow "Any questions?" call-out at the end
-  &__questions {
-    display: inline-flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 40px;
-    padding: 20px 20px 22px;
-    min-width: min(100%, 320px);
-    background: $color-yellow;
-    color: $color-ink;
-    text-decoration: none;
-    transition:
-      background 0.15s ease,
-      color 0.15s ease;
-
-    @include md {
-      margin-top: 56px;
-    }
-
-    &:hover {
-      background: $color-ink;
-      color: $color-yellow;
-    }
-  }
-
-  &__questions-title {
-    font-family: $font-display;
-    font-size: calc(19px * var(--fs-scale));
-    line-height: 1.1;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-  &__questions-text {
-    font-size: calc(var(--body-size) * var(--fs-scale));
-    line-height: 1.4;
-  }
 }
