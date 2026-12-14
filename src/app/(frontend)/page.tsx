@@ -4,7 +4,6 @@ import React from 'react'
 import config from '@/payload.config'
 import { defaultCallouts } from '@/globals/Callouts'
 import { defaultSocialLinks } from '@/globals/SocialLinks'
-import { getWhatsOnSummary } from './_lib/whatsOn'
 import { Ticker } from './_components/Ticker'
 import { CompanyObjective } from './_components/home/CompanyObjective'
 import { FeedbackLink } from './_components/home/FeedbackLink'
@@ -16,7 +15,6 @@ import { SearchBar } from './_components/home/SearchBar'
 import { toInspoItem, toKudosItem } from './_lib/posts'
 import { getIntro } from './_lib/getIntro'
 import { SectionHeader } from './_components/home/SectionHeader'
-import { WhatsOn } from './_components/home/WhatsOn'
 import {
   companyObjective,
   quickLinks as placeholderQuickLinks,
@@ -85,8 +83,6 @@ export default async function HomePage() {
 
   const homeIntro = await getIntro('home-page')
 
-  // Falls back to the placeholder list until there are events/people to show
-  const whatsOn = await getWhatsOnSummary(5)
 
   return (
     <div className="dashboard">
@@ -151,8 +147,6 @@ export default async function HomePage() {
             </section>
 
             <section>
-              <SectionHeader title={'What’s on'} />
-              <WhatsOn items={whatsOn} />
               <FeedbackLink href={feedback.link} title={feedback.title} text={feedback.text} />
               <FeedbackLink
                 href={itProblem.email}
