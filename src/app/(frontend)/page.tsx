@@ -22,6 +22,9 @@ import {
   quickLinks as placeholderQuickLinks,
 } from './_components/home/placeholderData'
 
+// Always read the latest content from Payload, so edits show without waiting for a rebuild
+export const dynamic = 'force-dynamic'
+
 export default async function HomePage() {
   const payload = await getPayload({ config: await config })
 

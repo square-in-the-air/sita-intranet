@@ -6,6 +6,9 @@ import { PageHero } from '../_components/PageHero'
 import { getIntro } from '../_lib/getIntro'
 import { getObjectives, getPanels } from '../_lib/getPanels'
 
+// Always read the latest content from Payload, so edits show without waiting for a rebuild
+export const dynamic = 'force-dynamic'
+
 export const metadata = { title: 'Company | SITA Intranet' }
 
 export default async function ResourcesPage() {

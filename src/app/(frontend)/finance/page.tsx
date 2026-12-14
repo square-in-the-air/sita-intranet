@@ -5,6 +5,9 @@ import { PageHero } from '../_components/PageHero'
 import { getIntro } from '../_lib/getIntro'
 import { getPanels } from '../_lib/getPanels'
 
+// Always read the latest content from Payload, so edits show without waiting for a rebuild
+export const dynamic = 'force-dynamic'
+
 export const metadata = { title: 'Finance | SITA Intranet' }
 
 export default async function FinancePage() {
