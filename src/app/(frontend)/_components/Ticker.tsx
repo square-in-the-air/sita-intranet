@@ -10,7 +10,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href)
 // Roughly how wide one copy of the messages needs to be to fill a big screen
 const MIN_TRACK_CHARS = 160
 
-// Scrolling orange banner. Messages are edited in Payload (Globals → Ticker).
+// Scrolling orange banner. Messages are edited in Payload (Home page → Ticker).
 export async function Ticker() {
   const payload = await getPayload({ config: await config })
   const ticker = await payload.findGlobal({ slug: 'ticker', depth: 0 })

@@ -76,7 +76,7 @@ export async function search(query: string): Promise<SearchResult[]> {
     getPanels('resources'),
   ])
 
-  // Quick links come from Payload (Options → Quick links), same as the homepage,
+  // Quick links come from Payload (Home page → Quick links), same as the homepage,
   // and open the link they're set up with
   const quickLinksGlobal = await payload.findGlobal({ slug: 'quick-links', depth: 0 })
   const quickLinkItems = quickLinksGlobal.items?.length

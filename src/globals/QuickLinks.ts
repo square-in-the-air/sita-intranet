@@ -23,7 +23,7 @@ export const QuickLinks: GlobalConfig = {
     read: staffOrEditor,
   },
   admin: {
-    group: 'Options',
+    group: 'Home page',
     description: 'The quick links on the homepage. Drag to reorder, edit a link, then save.',
   },
   hooks: {

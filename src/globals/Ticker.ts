@@ -10,7 +10,7 @@ export const Ticker: GlobalConfig = {
     read: staffOrEditor,
   },
   admin: {
-    group: 'Options',
+    group: 'Home page',
     description: 'The scrolling banner at the top of the homepage.',
   },
   fields: [

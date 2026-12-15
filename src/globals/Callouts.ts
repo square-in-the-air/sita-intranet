@@ -25,7 +25,7 @@ export const Callouts: GlobalConfig = {
     read: staffOrEditor,
   },
   admin: {
-    group: 'Options',
+    group: 'Home page',
     description: 'The yellow boxes under What’s On on the homepage.',
   },
   hooks: {

@@ -19,7 +19,7 @@ export const quickLinks: QuickLink[] = [
 const inspoText =
   'If AI has changed anything, it\u2019s the value of originality. When any brand or agency can now generate mass content at scale by punching commands into ChatGPT, the only real differentiator is authoritative information that doesn\u2019t already exist\u2026'
 
-// Shown until messages are added in Payload (Globals → Ticker)
+// Shown until messages are added in Payload (Home page → Ticker)
 export const tickerPlaceholder = [{ text: 'Moving banner' }]
 
 // TODO: swap for the real Internal Comms contact (email or Teams link)

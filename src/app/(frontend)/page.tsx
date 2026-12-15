@@ -13,10 +13,10 @@ import { KudosCard } from './_components/home/KudosCard'
 import { QuickLinks } from './_components/home/QuickLinks'
 import { SearchBar } from './_components/home/SearchBar'
 import { toInspoItem, toKudosItem } from './_lib/posts'
+import { getCompanyVision } from './_lib/getCompanyVision'
 import { getIntro } from './_lib/getIntro'
 import { SectionHeader } from './_components/home/SectionHeader'
 import {
-  companyObjective,
   quickLinks as placeholderQuickLinks,
 } from './_components/home/placeholderData'
 
@@ -26,7 +26,7 @@ export const dynamic = 'force-dynamic'
 export default async function HomePage() {
   const payload = await getPayload({ config: await config })
 
-  // Edited in Payload (Globals → Quick links); placeholder list if it's empty
+  // Edited in Payload (Home page → Quick links); placeholder list if it's empty
   const quickLinksGlobal = await payload.findGlobal({ slug: 'quick-links', depth: 0 })
   const quickLinks = quickLinksGlobal.items?.length
     ? quickLinksGlobal.items.map(({ label, link, style }) => ({
@@ -36,7 +36,7 @@ export default async function HomePage() {
       }))
     : placeholderQuickLinks
 
-  // Edited in Payload (Options → Call-out boxes)
+  // Edited in Payload (Home page → Call-out boxes)
   const callouts = await payload.findGlobal({ slug: 'callouts', depth: 0 })
   const feedback = { ...defaultCallouts.feedback, ...callouts.feedback }
   const itProblem = { ...defaultCallouts.itProblem, ...callouts.itProblem }
@@ -81,7 +81,7 @@ export default async function HomePage() {
     timeZone: 'Europe/London',
   })
 
-  const homeIntro = await getIntro('home-page')
+  const [homeIntro, vision] = await Promise.all([getIntro('home-page'), getCompanyVision()])
 
 
   return (
@@ -129,7 +129,7 @@ export default async function HomePage() {
               )}
             </section>
 
-            <CompanyObjective text={companyObjective} href="/company#objectives" />
+            <CompanyObjective label={vision.label} text={vision.text} href="/company#objectives" />
           </div>
 
           <aside className="dashboard__aside">
