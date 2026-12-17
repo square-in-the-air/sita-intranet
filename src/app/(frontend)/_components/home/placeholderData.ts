@@ -25,9 +25,6 @@ export const tickerPlaceholder = [{ text: 'Moving banner' }]
 // TODO: swap for the real Internal Comms contact (email or Teams link)
 export const askCommsHref = '#'
 
-export const companyObjective =
-  'A creative, hard working and people-focused culture that delivers outstanding results for our clients'
-
 // Body copy for the placeholder Inspo / Kudos article pages
 export const placeholderArticle = {
   date: '23.07.25',

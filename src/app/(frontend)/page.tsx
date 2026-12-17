@@ -5,7 +5,6 @@ import config from '@/payload.config'
 import { defaultCallouts } from '@/globals/Callouts'
 import { defaultSocialLinks } from '@/globals/SocialLinks'
 import { Ticker } from './_components/Ticker'
-import { CompanyObjective } from './_components/home/CompanyObjective'
 import { FeedbackLink } from './_components/home/FeedbackLink'
 import { FeedCard, type FeedCardItem } from './_components/home/FeedCard'
 import { InspoCard } from './_components/home/InspoCard'
@@ -13,8 +12,8 @@ import { KudosCard } from './_components/home/KudosCard'
 import { QuickLinks } from './_components/home/QuickLinks'
 import { SearchBar } from './_components/home/SearchBar'
 import { toInspoItem, toKudosItem } from './_lib/posts'
-import { getCompanyVision } from './_lib/getCompanyVision'
 import { getIntro } from './_lib/getIntro'
+import { getWelcomeTitle } from './_lib/getWelcomeTitle'
 import { SectionHeader } from './_components/home/SectionHeader'
 import {
   quickLinks as placeholderQuickLinks,
@@ -81,7 +80,7 @@ export default async function HomePage() {
     timeZone: 'Europe/London',
   })
 
-  const [homeIntro, vision] = await Promise.all([getIntro('home-page'), getCompanyVision()])
+  const [welcomeTitle, homeIntro] = await Promise.all([getWelcomeTitle(), getIntro('home-page')])
 
 
   return (
@@ -91,7 +90,7 @@ export default async function HomePage() {
       <section className="welcome">
         <div className="welcome__inner container">
           <div className="welcome__text">
-            <h1 className="welcome__title">Welcome</h1>
+            <h1 className="welcome__title">{welcomeTitle}</h1>
             <p className="welcome__intro">{homeIntro}</p>
           </div>
           <p className="welcome__date">{today}</p>
@@ -129,7 +128,6 @@ export default async function HomePage() {
               )}
             </section>
 
-            <CompanyObjective label={vision.label} text={vision.text} href="/company#objectives" />
           </div>
 
           <aside className="dashboard__aside">

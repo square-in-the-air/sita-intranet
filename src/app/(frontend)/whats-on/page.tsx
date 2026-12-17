@@ -34,7 +34,6 @@ export default async function WhatsOnPage({
       <div className="page container">
         <div className="whats-on-page">
           <section className="whats-on-page__events">
-            <SectionHeader title="Upcoming events" />
             {events.length === 0 ? (
               <p className="whats-on-page__empty">No upcoming events yet. Add one in the admin panel.</p>
             ) : (
@@ -48,7 +47,6 @@ export default async function WhatsOnPage({
 
             {pastEvents.length > 0 && (
               <div className="whats-on-page__past">
-                <SectionHeader title="Past events" />
                 <div className="whats-on-page__list">
                   {pastEvents.map((event) => (
                     <EventCard key={event.id} event={event} />

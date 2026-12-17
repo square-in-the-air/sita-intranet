@@ -645,7 +645,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * The welcome line at the top of the homepage and the Company vision box at the bottom.
+ * The title and intro line at the top of the homepage.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "home-page".
@@ -653,22 +653,13 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface HomePage {
   id: number;
   /**
+   * The big heading at the top of the homepage. Leave blank to use “Welcome”.
+   */
+  welcomeTitle?: string | null;
+  /**
    * The short line shown under “Welcome”. Leave blank to use the default wording.
    */
   intro?: string | null;
-  /**
-   * The mint box at the bottom of the homepage. It links to the Company page.
-   */
-  companyVision?: {
-    /**
-     * Leave blank to use “Company vision”.
-     */
-    label?: string | null;
-    /**
-     * Leave blank to use the default wording.
-     */
-    text?: string | null;
-  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -949,13 +940,8 @@ export interface Callout {
  * via the `definition` "home-page_select".
  */
 export interface HomePageSelect<T extends boolean = true> {
+  welcomeTitle?: T;
   intro?: T;
-  companyVision?:
-    | T
-    | {
-        label?: T;
-        text?: T;
-      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
