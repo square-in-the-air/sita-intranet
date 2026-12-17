@@ -55,7 +55,7 @@ const events = [
   { offset: 5, title: 'Summer Social at the Rooftop Bar', organiser: 0, description: 'Drinks and food on the terrace to celebrate a brilliant quarter. Bring a plus one, and keep an eye on your email for the full details nearer the time.' },
   { offset: 12, title: 'Lunch and Learn: Pitching Better', organiser: 2, description: 'A relaxed session on structuring pitches that land. Lunch provided. Open to every department.' },
   { offset: 20, title: 'Quarterly All Hands', organiser: 4, description: 'Company update, wins from the last quarter and what is coming up next. Questions welcome at the end.' },
-  { offset: 34, title: 'Christmas Party Save the Date', organiser: 3, description: 'Put it in your diary now. Venue and dress code to follow.', tbc: true },
+  { offset: 34, title: 'Christmas Party Save the Date', organiser: 3, description: 'Put it in your diary now. Venue and dress code to follow.' },
   { offset: 45, title: 'Charity Fun Run', organiser: 1, description: 'A 5k loop round the park in aid of our charity partner. Walkers very welcome.' },
 ]
 
@@ -96,7 +96,6 @@ async function run() {
       data: {
         title: e.title,
         date: iso(todayTs + e.offset * DAY),
-        dayToBeConfirmed: e.tbc ?? false,
         organiser: created[e.organiser].id,
         description: e.description,
       },

@@ -29,13 +29,13 @@ export function toDay(value: string | Date): number {
   return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())
 }
 
-// "12 Nov" (or "XX Nov" when the day isn't confirmed)
-export function formatDayMonth(day: number, dayTBC = false): string {
+// "12 Nov"
+export function formatDayMonth(day: number): string {
   const d = new Date(day)
-  return `${dayTBC ? 'XX' : d.getUTCDate()} ${shortMonth(d.getUTCMonth())}`
+  return `${d.getUTCDate()} ${shortMonth(d.getUTCMonth())}`
 }
 
-// "12 Nov 2026" (or "XX Nov 2026")
-export function formatFullDate(day: number, dayTBC = false): string {
-  return `${formatDayMonth(day, dayTBC)} ${new Date(day).getUTCFullYear()}`
+// "12 Nov 2026"
+export function formatFullDate(day: number): string {
+  return `${formatDayMonth(day)} ${new Date(day).getUTCFullYear()}`
 }

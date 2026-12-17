@@ -8,7 +8,7 @@ import { FeedCard, type FeedCardItem } from '../_components/home/FeedCard'
 
 const PAGE_SIZE = 4
 
-export const metadata = { title: 'News Feed | SITA Intranet' }
+export const metadata = { title: 'Latest | SITA Intranet' }
 
 export default async function NewsIndexPage({
   searchParams,
@@ -34,10 +34,10 @@ export default async function NewsIndexPage({
 
   return (
     <>
-      <PageHero title="News feed" />
+      <PageHero title="Latest" />
       <div className="page container">
         {news.docs.length === 0 ? (
-          <p className="dashboard__empty">No news posts yet.</p>
+          <p className="dashboard__empty">No posts yet.</p>
         ) : (
           <div className="feed feed--board">
             {news.docs.map((doc) => (
@@ -45,7 +45,7 @@ export default async function NewsIndexPage({
             ))}
           </div>
         )}
-        {news.totalDocs > count && <ViewMore href={`/news?show=${count + PAGE_SIZE}`} />}
+        {news.totalDocs > count && <ViewMore href={`/latest?show=${count + PAGE_SIZE}`} />}
       </div>
     </>
   )

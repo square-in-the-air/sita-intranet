@@ -21,9 +21,12 @@ type Options = {
   extraFields?: Field[]
   // Set false for posts that use their own images field instead of a single hero image
   heroImage?: boolean
+  // Adds an "Author image" and a "Custom author name" above the hero image. The image is used
+  // when the author has no headshot of their own; the name replaces the author's name.
+  customAuthor?: boolean
 }
 
-// Shared setup for post types (News, Inspo board, Kudos board) so they all behave the same:
+// Shared setup for post types (Latest, Kudos board) so they all behave the same:
 // drafts, publish date, author, hero image and rich text content.
 export const buildPostCollection = ({
   slug,
@@ -34,6 +37,7 @@ export const buildPostCollection = ({
   authorDescription,
   extraFields = [],
   heroImage = true,
+  customAuthor = false,
 }: Options): CollectionConfig => ({
   slug,
   ...(labels ? { labels } : {}),
@@ -67,15 +71,6 @@ export const buildPostCollection = ({
     },
     ...extraFields,
     {
-      name: 'author',
-      type: 'relationship',
-      relationTo: 'people',
-      admin: {
-        position: 'sidebar',
-        description: authorDescription,
-      },
-    },
-    {
       name: 'slug',
       type: 'text',
       unique: true,
@@ -100,6 +95,41 @@ export const buildPostCollection = ({
         ],
       },
     },
+    {
+      name: 'author',
+      type: 'relationship',
+      relationTo: 'people',
+      admin: {
+        position: 'sidebar',
+        description: authorDescription,
+      },
+    },
+    // Sit in the right-hand column under Author
+    ...(customAuthor
+      ? [
+          {
+            name: 'authorImage',
+            label: 'Author image',
+            type: 'upload' as const,
+            relationTo: 'media' as const,
+            admin: {
+              position: 'sidebar' as const,
+              description:
+                'Shown above the title. Only used if the author’s Employee record has no Headshot. Leave empty otherwise.',
+            },
+          },
+          {
+            name: 'authorName',
+            label: 'Custom author name',
+            type: 'text' as const,
+            maxLength: 60,
+            admin: {
+              position: 'sidebar' as const,
+              description: 'Shown instead of the Author’s name, e.g. for a team or a guest writer. Leave empty to use the Author.',
+            },
+          },
+        ]
+      : []),
     ...(heroImage
       ? [
           {

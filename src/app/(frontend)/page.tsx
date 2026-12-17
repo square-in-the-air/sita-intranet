@@ -2,19 +2,21 @@ import { getPayload } from 'payload'
 import React from 'react'
 
 import config from '@/payload.config'
-import { defaultCallouts } from '@/globals/Callouts'
 import { defaultSocialLinks } from '@/globals/SocialLinks'
 import { Ticker } from './_components/Ticker'
 import { FeedbackLink } from './_components/home/FeedbackLink'
 import { FeedCard, type FeedCardItem } from './_components/home/FeedCard'
-import { InspoCard } from './_components/home/InspoCard'
 import { KudosCard } from './_components/home/KudosCard'
 import { QuickLinks } from './_components/home/QuickLinks'
 import { SearchBar } from './_components/home/SearchBar'
-import { toInspoItem, toKudosItem } from './_lib/posts'
+import { toKudosItem } from './_lib/posts'
 import { getIntro } from './_lib/getIntro'
 import { getWelcomeTitle } from './_lib/getWelcomeTitle'
 import { SectionHeader } from './_components/home/SectionHeader'
+import { DateGroups } from './_components/whats-on/DateGroups'
+import { NewStarterBox } from './_components/whats-on/NewStarterBox'
+import { formatDayMonth } from './_lib/dates'
+import { getMonthCelebrations, getNewStarters } from './_lib/whatsOn'
 import {
   quickLinks as placeholderQuickLinks,
 } from './_components/home/placeholderData'
@@ -36,9 +38,14 @@ export default async function HomePage() {
     : placeholderQuickLinks
 
   // Edited in Payload (Home page → Call-out boxes)
-  const callouts = await payload.findGlobal({ slug: 'callouts', depth: 0 })
-  const feedback = { ...defaultCallouts.feedback, ...callouts.feedback }
-  const itProblem = { ...defaultCallouts.itProblem, ...callouts.itProblem }
+  const calloutsGlobal = await payload.findGlobal({ slug: 'callouts', depth: 0 })
+  const callouts = (calloutsGlobal.boxes ?? []).map(({ id, title, text, link, colour }) => ({
+    id,
+    title,
+    text,
+    href: link,
+    variant: colour === 'orange' || colour === 'mint' || colour === 'cream' ? colour : undefined,
+  }))
 
   // Edited in Payload (Options → Social links); any blank link falls back to the default profile
   const socialGlobal = await payload.findGlobal({ slug: 'social-links', depth: 0 })
@@ -50,14 +57,6 @@ export default async function HomePage() {
 
   const news = await payload.find({
     collection: 'news',
-    where: { _status: { equals: 'published' } },
-    sort: '-publishedDate',
-    limit: 2,
-    depth: 1,
-  })
-
-  const inspo = await payload.find({
-    collection: 'inspo',
     where: { _status: { equals: 'published' } },
     sort: '-publishedDate',
     limit: 2,
@@ -80,7 +79,12 @@ export default async function HomePage() {
     timeZone: 'Europe/London',
   })
 
-  const [welcomeTitle, homeIntro] = await Promise.all([getWelcomeTitle(), getIntro('home-page')])
+  const [welcomeTitle, homeIntro, starters, { monthName, birthdays, anniversaries }] = await Promise.all([
+    getWelcomeTitle(),
+    getIntro('home-page'),
+    getNewStarters(),
+    getMonthCelebrations(),
+  ])
 
 
   return (
@@ -103,9 +107,9 @@ export default async function HomePage() {
         <div className="dashboard__grid">
           <div className="dashboard__main">
             <section>
-              <SectionHeader title="News feed" linkLabel="All news" href="/news" />
+              <SectionHeader title="Latest" linkLabel="All latest" href="/latest" />
               {news.docs.length === 0 ? (
-                <p className="dashboard__empty">No news posts yet. Add one in the admin panel.</p>
+                <p className="dashboard__empty">No posts yet. Add one in the admin panel.</p>
               ) : (
                 <div className="feed">
                   {news.docs.map((doc) => (
@@ -115,22 +119,45 @@ export default async function HomePage() {
               )}
             </section>
 
-            <section>
-              <SectionHeader title="Inspo board" linkLabel="All inspo" href="/inspo-board" />
-              {inspo.docs.length === 0 ? (
-                <p className="dashboard__empty">No inspo posts yet. Add one in the admin panel.</p>
-              ) : (
-                <div className="inspo-list">
-                  {inspo.docs.map((doc) => (
-                    <InspoCard key={doc.id} item={toInspoItem(doc)} />
-                  ))}
-                </div>
-              )}
-            </section>
-
           </div>
 
           <aside className="dashboard__aside">
+            <section className="dashboard__of-note">
+              <SectionHeader title="Of note" />
+              <div className="of-note">
+                <div>
+                  <h3 className="of-note__title">New starters</h3>
+                  {starters.length === 0 ? (
+                    <p className="dashboard__empty">No new starters coming up.</p>
+                  ) : (
+                    <div className="of-note__list">
+                      {starters.map((starter) => (
+                        <NewStarterBox key={starter.id} starter={starter} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <h3 className="of-note__title">{monthName} birthdays</h3>
+                  <DateGroups
+                    variant="yellow"
+                    groups={birthdays}
+                    formatLabel={(g) => formatDayMonth(g.day)}
+                    empty="No birthdays this month."
+                  />
+                </div>
+                <div>
+                  <h3 className="of-note__title">{monthName} work anniversaries</h3>
+                  <DateGroups
+                    variant="cream"
+                    groups={anniversaries}
+                    formatLabel={(g) => formatDayMonth(g.day)}
+                    empty="No work anniversaries this month."
+                  />
+                </div>
+              </div>
+            </section>
+
             <section className="dashboard__quick-links">
               <QuickLinks links={quickLinks} socials={socialLinks} />
             </section>
@@ -145,13 +172,9 @@ export default async function HomePage() {
             </section>
 
             <section>
-              <FeedbackLink href={feedback.link} title={feedback.title} text={feedback.text} />
-              <FeedbackLink
-                href={itProblem.email}
-                title={itProblem.title}
-                text={itProblem.text}
-                variant="orange"
-              />
+              {callouts.map((box) => (
+                <FeedbackLink key={box.id} href={box.href} title={box.title} text={box.text} variant={box.variant} />
+              ))}
             </section>
           </aside>
         </div>

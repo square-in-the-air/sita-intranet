@@ -8,7 +8,7 @@ export type KudosItem = {
   date: string
   message: string
   people: { initials: string; image?: string }[]
-  // Hero image, used on the board cards like the Inspo board
+  // Hero image, used on the board cards like the Latest page
   image?: string
   href?: string
 }

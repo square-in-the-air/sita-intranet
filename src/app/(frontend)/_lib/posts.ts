@@ -1,7 +1,6 @@
-// Turns Inspo and Kudos docs from Payload into what the cards expect
+// Turns Kudos docs from Payload into what the cards expect
 
-import type { Inspo, Kudos, Media, Person } from '@/payload-types'
-import type { InspoItem } from '../_components/home/InspoCard'
+import type { Kudos, Media, Person } from '@/payload-types'
 import type { KudosItem } from '../_components/home/KudosCard'
 import { richTextToPlainText } from './excerpt'
 
@@ -16,15 +15,6 @@ const personName = (person: unknown) => {
 
 // Preview comes from the post content
 const previewText = (doc: { content?: unknown }) => richTextToPlainText(doc.content)
-
-export const toInspoItem = (doc: Inspo): InspoItem => ({
-  title: doc.title,
-  text: previewText(doc),
-  author: personName(doc.author) ?? undefined,
-  image: media(doc.heroImage)?.url ?? undefined,
-  // Inspo cards have no page of their own: they go to the link set in the admin
-  href: doc.link || undefined,
-})
 
 // "26 Nov"
 export const formatKudosDate = (value: string) =>

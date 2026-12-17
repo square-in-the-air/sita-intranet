@@ -20,6 +20,8 @@ export type FeedCardItem = {
   content?: unknown
   heroImage?: MediaRef
   author?: PersonRef
+  // Replaces the author's name when set
+  authorName?: string | null
   publishedDate?: string | null
 }
 
@@ -37,11 +39,11 @@ type Props = {
 export function FeedCard({ item, size = 'default' }: Props) {
   const isLarge = size === 'large'
   const image = item.heroImage && typeof item.heroImage === 'object' ? item.heroImage : null
-  const author = getAuthorName(item.author)
+  const author = item.authorName?.trim() || getAuthorName(item.author)
   const date = item.publishedDate ? formatArticleDate(item.publishedDate) : null
   // Preview comes from the post content
   const preview = truncate(richTextToPlainText(item.content))
-  const href = item.slug ? `/news/${item.slug}` : '/news'
+  const href = item.slug ? `/latest/${item.slug}` : '/latest'
 
   return (
     <Link

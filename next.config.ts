@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
     return [
       { source: '/resources', destination: '/company', permanent: true },
       { source: '/company-information', destination: '/company', permanent: true },
+      // News and the Inspo board were combined into Latest
+      { source: '/news', destination: '/latest', permanent: true },
+      { source: '/news/:slug', destination: '/latest/:slug', permanent: true },
+      { source: '/inspo-board', destination: '/latest', permanent: true },
     ]
   },
   images: {

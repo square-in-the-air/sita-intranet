@@ -18,6 +18,9 @@ export const People: CollectionConfig = {
       name: 'headshot',
       type: 'upload',
       relationTo: 'media',
+      admin: {
+        description: 'Shown above the title on the Latest posts they write, and on the new starter card.',
+      },
     },
     {
       name: 'firstName',

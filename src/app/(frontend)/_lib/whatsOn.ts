@@ -37,7 +37,6 @@ export type EventItem = {
   id: Event['id']
   title: string
   day: number
-  dayTBC: boolean
   organiser: string | null
   description: string | null
 }
@@ -46,25 +45,17 @@ const toEventItem = (event: Event): EventItem => ({
   id: event.id,
   title: event.title,
   day: toDay(event.date),
-  dayTBC: Boolean(event.dayToBeConfirmed),
   organiser: event.organiser && typeof event.organiser === 'object' ? event.organiser.name ?? null : null,
   description: event.description ?? null,
 })
 
-// TBC events are dated somewhere in their month, so they stay upcoming until the month is over
-const isUpcoming = (e: EventItem) => {
-  const now = today()
-  if (!e.dayTBC) return e.day >= now
-  const d = new Date(e.day)
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1) > now
-}
+const isUpcoming = (e: EventItem) => e.day >= today()
 
 export async function getUpcomingEvents(limit: number) {
   const payload = await getClient()
   const result = await payload.find({
     collection: 'events',
-    // TBC events are dated somewhere in their month, so keep them until the month is over
-    where: { date: { greater_than_equal: new Date(today() - 31 * DAY).toISOString() } },
+    where: { date: { greater_than_equal: new Date(today()).toISOString() } },
     sort: 'date',
     limit: 100,
     depth: 1,
@@ -80,8 +71,7 @@ export async function getPastEvents(limit = 20) {
   const payload = await getClient()
   const result = await payload.find({
     collection: 'events',
-    // Anything that could be past: TBC events dated up to a month ahead may already be over
-    where: { date: { less_than: new Date(today() + 31 * DAY).toISOString() } },
+    where: { date: { less_than: new Date(today()).toISOString() } },
     sort: '-date',
     limit: 100,
     depth: 1,
@@ -213,7 +203,7 @@ export async function getWhatsOnSummary(limit = 5): Promise<WhatsOnSummaryItem[]
   const firstName = (name: string) => name.split(' ')[0]
 
   const items: { day: number; date: string; title: string }[] = [
-    ...events.map((e) => ({ day: e.day, date: formatDayMonth(e.day, e.dayTBC), title: e.title })),
+    ...events.map((e) => ({ day: e.day, date: formatDayMonth(e.day), title: e.title })),
     ...starters
       .filter((s) => s.day >= now)
       .map((s) => ({ day: s.day, date: formatDayMonth(s.day), title: `${firstName(s.name)}’s first day` })),

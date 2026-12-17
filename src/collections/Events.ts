@@ -22,33 +22,21 @@ export const Events: CollectionConfig = {
       required: true,
     },
     {
-      type: 'row',
-      fields: [
-        {
-          name: 'date',
-          type: 'date',
-          required: true,
-          admin: {
-            width: '50%',
-            date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' },
-          },
-        },
-        {
-          name: 'dayToBeConfirmed',
-          label: 'Day not confirmed yet',
-          type: 'checkbox',
-          defaultValue: false,
-          admin: {
-            width: '50%',
-            description: 'Shows as “XX Nov 2026” until the exact day is known.',
-          },
-        },
-      ],
+      name: 'date',
+      type: 'date',
+      required: true,
+      admin: {
+        date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' },
+      },
     },
     {
       name: 'organiser',
       type: 'relationship',
       relationTo: 'people',
+      admin: {
+        position: 'sidebar',
+        description: 'Optional. Shown on the date line of the event card. Leave empty to show no organiser.',
+      },
     },
     {
       name: 'description',

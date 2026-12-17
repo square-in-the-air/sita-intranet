@@ -1,6 +1,6 @@
 import { placeholderArticle } from './home/placeholderData'
 
-// Stand-in body for Inspo / Kudos articles until they come from Payload
+// Stand-in body for Kudos articles until they come from Payload
 export function PlaceholderArticleBody() {
   return (
     <>

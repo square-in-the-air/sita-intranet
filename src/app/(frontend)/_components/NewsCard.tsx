@@ -35,7 +35,7 @@ const formatDate = (value: string) =>
 
 export function NewsCard({ item }: { item: NewsCardItem }) {
   const image = typeof item.heroImage === 'object' ? item.heroImage : null
-  const href = item.slug ? `/news/${item.slug}` : `/news`
+  const href = item.slug ? `/latest/${item.slug}` : `/latest`
 
   return (
     <Link href={href} className="news-card">

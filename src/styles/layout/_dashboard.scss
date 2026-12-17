@@ -86,6 +86,15 @@
     }
   }
 
+  // "Of note" sits above Quick links, on mobile too
+  &__of-note {
+    order: -2;
+
+    @include md {
+      order: 0;
+    }
+  }
+
   &__quick-links {
     order: -1;
 
@@ -104,5 +113,27 @@
     margin: 0;
     padding: 24px;
     background: $color-mint-light;
+  }
+}
+
+// Homepage "Of note": new starters, birthdays and work anniversaries
+.of-note {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: calc(13px * var(--fs-scale));
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
   }
 }

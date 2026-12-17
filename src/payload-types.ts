@@ -69,7 +69,6 @@ export interface Config {
   collections: {
     events: Event;
     news: News;
-    inspo: Inspo;
     kudos: Kudos;
     users: User;
     media: Media;
@@ -83,7 +82,6 @@ export interface Config {
   collectionsSelect: {
     events: EventsSelect<false> | EventsSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
-    inspo: InspoSelect<false> | InspoSelect<true>;
     kudos: KudosSelect<false> | KudosSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -161,9 +159,8 @@ export interface Event {
   title: string;
   date: string;
   /**
-   * Shows as “XX Nov 2026” until the exact day is known.
+   * Optional. Shown on the date line of the event card. Leave empty to show no organiser.
    */
-  dayToBeConfirmed?: boolean | null;
   organiser?: (number | null) | Person;
   /**
    * Write as much as you like. The What’s On cards show all of it.
@@ -178,6 +175,9 @@ export interface Event {
  */
 export interface Person {
   id: number;
+  /**
+   * Shown above the title on the Latest posts they write, and on the new starter card.
+   */
   headshot?: (number | null) | Media;
   firstName: string;
   lastName: string;
@@ -240,54 +240,21 @@ export interface News {
   id: number;
   title: string;
   /**
-   * Shown above the title on news cards.
+   * Auto-generated from the title. Used in the /latest URL.
+   */
+  slug?: string | null;
+  /**
+   * Their name shows on the cards and above the title on the post page, unless you fill in a Custom author name. Their photo is their Headshot if they have one, otherwise the Author image.
    */
   author?: (number | null) | Person;
   /**
-   * Auto-generated from the title. Used in the /news URL.
+   * Shown above the title. Only used if the author’s Employee record has no Headshot. Leave empty otherwise.
    */
-  slug?: string | null;
-  heroImage?: (number | null) | Media;
-  content?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  department?: ('all' | 'activation' | 'creative' | 'design' | 'pr' | 'social' | 'video') | null;
-  publishedDate: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inspo".
- */
-export interface Inspo {
-  id: number;
-  title: string;
+  authorImage?: (number | null) | Media;
   /**
-   * Where the card goes when it’s clicked. A full URL (https://…) opens in a new tab, or use a Hub page such as /company. Inspo posts don’t have a page of their own.
+   * Shown instead of the Author’s name, e.g. for a team or a guest writer. Leave empty to use the Author.
    */
-  link: string;
-  /**
-   * Shown above the title on the cards.
-   */
-  author?: (number | null) | Person;
-  /**
-   * Auto-generated from the title. Used in the /inspo-board URL.
-   */
-  slug?: string | null;
+  authorName?: string | null;
   heroImage?: (number | null) | Media;
   content?: {
     root: {
@@ -327,13 +294,13 @@ export interface Kudos {
       }[]
     | null;
   /**
-   * Shown above the title on the cards.
-   */
-  author?: (number | null) | Person;
-  /**
    * Auto-generated from the title. Used in the /kudos-board URL.
    */
   slug?: string | null;
+  /**
+   * Shown above the title on the cards.
+   */
+  author?: (number | null) | Person;
   content?: {
     root: {
       type: string;
@@ -414,10 +381,6 @@ export interface PayloadLockedDocument {
         value: number | News;
       } | null)
     | ({
-        relationTo: 'inspo';
-        value: number | Inspo;
-      } | null)
-    | ({
         relationTo: 'kudos';
         value: number | Kudos;
       } | null)
@@ -482,7 +445,6 @@ export interface PayloadMigration {
 export interface EventsSelect<T extends boolean = true> {
   title?: T;
   date?: T;
-  dayToBeConfirmed?: T;
   organiser?: T;
   description?: T;
   updatedAt?: T;
@@ -494,25 +456,10 @@ export interface EventsSelect<T extends boolean = true> {
  */
 export interface NewsSelect<T extends boolean = true> {
   title?: T;
-  author?: T;
   slug?: T;
-  heroImage?: T;
-  content?: T;
-  department?: T;
-  publishedDate?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inspo_select".
- */
-export interface InspoSelect<T extends boolean = true> {
-  title?: T;
-  link?: T;
   author?: T;
-  slug?: T;
+  authorImage?: T;
+  authorName?: T;
   heroImage?: T;
   content?: T;
   department?: T;
@@ -533,8 +480,8 @@ export interface KudosSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
-  author?: T;
   slug?: T;
+  author?: T;
   content?: T;
   department?: T;
   publishedDate?: T;
@@ -909,29 +856,25 @@ export interface Ticker {
   createdAt?: string | null;
 }
 /**
- * The yellow boxes under What’s On on the homepage.
+ * The boxes on the right of the homepage. Add a box, give it a title, some text and a link, then save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "callouts".
  */
 export interface Callout {
   id: number;
-  feedback: {
-    title: string;
-    text: string;
-    /**
-     * Where the box goes, e.g. the feedback form URL.
-     */
-    link: string;
-  };
-  itProblem: {
-    title: string;
-    text: string;
-    /**
-     * Where the box goes, e.g. the IT problem form URL.
-     */
-    email: string;
-  };
+  boxes?:
+    | {
+        title: string;
+        text: string;
+        /**
+         * Where the box goes, e.g. a form URL or a page on the Hub (/company).
+         */
+        link: string;
+        colour?: ('yellow' | 'orange' | 'mint' | 'cream') | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1108,19 +1051,14 @@ export interface TickerSelect<T extends boolean = true> {
  * via the `definition` "callouts_select".
  */
 export interface CalloutsSelect<T extends boolean = true> {
-  feedback?:
+  boxes?:
     | T
     | {
         title?: T;
         text?: T;
         link?: T;
-      };
-  itProblem?:
-    | T
-    | {
-        title?: T;
-        text?: T;
-        email?: T;
+        colour?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

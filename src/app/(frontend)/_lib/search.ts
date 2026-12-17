@@ -60,9 +60,8 @@ export async function search(query: string): Promise<SearchResult[]> {
     depth: 0,
   }
 
-  const [news, inspo, kudos, people, hrPanels, financePanels, resourcePanels] = await Promise.all([
+  const [news, kudos, people, hrPanels, financePanels, resourcePanels] = await Promise.all([
     payload.find({ collection: 'news', ...postQuery }),
-    payload.find({ collection: 'inspo', ...postQuery }),
     payload.find({ collection: 'kudos', ...postQuery }),
     payload.find({
       collection: 'people',
@@ -135,13 +134,7 @@ export async function search(query: string): Promise<SearchResult[]> {
   })
 
   const newsResults = [
-    ...news.docs.map((doc) => toResult(doc, { id: 'news', type: 'News', path: 'news' })),
-    // Inspo posts have no page of their own, so results go straight to their link
-    ...inspo.docs.map((doc) => ({
-      ...toResult(doc, { id: 'inspo', type: 'Inspo board', path: 'inspo-board' }),
-      href: doc.link || '/inspo-board',
-      action: 'see-more' as const,
-    })),
+    ...news.docs.map((doc) => toResult(doc, { id: 'news', type: 'Latest', path: 'latest' })),
     ...kudos.docs.map((doc) => toResult(doc, { id: 'kudos', type: 'Kudos board', path: 'kudos-board' })),
   ]
 

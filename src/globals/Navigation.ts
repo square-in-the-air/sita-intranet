@@ -5,11 +5,10 @@ import { staffOrEditor } from '@/access/staff'
 
 // Default menu, used to pre-fill the admin and as the front-end fallback
 export const defaultNavItems = [
-  { label: 'News', link: '/news' },
+  { label: 'Latest', link: '/latest' },
   { label: 'Company', link: '/company' },
   { label: 'Finance', link: '/finance' },
   { label: 'HR', link: '/hr' },
-  { label: 'Inspo board', link: '/inspo-board' },
   { label: 'Kudos board', link: '/kudos-board' },
   { label: 'What’s on', link: '/whats-on' },
 ]

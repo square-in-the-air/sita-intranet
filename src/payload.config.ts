@@ -11,7 +11,6 @@ import { Media } from './collections/Media'
 import { News } from './collections/News'
 import { People } from './collections/People'
 import { Events } from './collections/Events'
-import { Inspo } from './collections/Inspo'
 import { Kudos } from './collections/Kudos'
 import { Ticker } from './globals/Ticker'
 import { Navigation } from './globals/Navigation'
@@ -51,7 +50,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Events, News, Inspo, Kudos, Users, Media, People],
+  collections: [Events, News, Kudos, Users, Media, People],
   globals: [HomePage, HR, Finance, Resources, Logo, Navigation, QuickLinks, SocialLinks, Ticker, Callouts],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

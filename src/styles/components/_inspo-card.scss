@@ -57,21 +57,27 @@
   }
 
   // Kudos board: every card is the same height, whatever the image or message length
+  // The image panel is always a square: its width is set to the card's height
   &--kudos {
     @include xs {
       height: 280px;
       min-height: 0;
+      grid-template-columns: 280px 1fr;
     }
 
     @include md {
       height: 340px;
+      grid-template-columns: 340px 1fr;
     }
 
     @include lg {
       height: 380px;
+      grid-template-columns: 380px 1fr;
     }
 
     .inspo-card__image {
+      aspect-ratio: 1 / 1;
+      max-height: none;
       min-height: 0;
       overflow: hidden;
     }

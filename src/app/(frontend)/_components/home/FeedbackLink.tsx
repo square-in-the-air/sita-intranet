@@ -18,7 +18,7 @@ export function FeedbackLink({
   href: string
   title: string
   text: string
-  variant?: 'orange'
+  variant?: 'orange' | 'mint' | 'cream'
 }) {
   href = normalise(href)
   return (

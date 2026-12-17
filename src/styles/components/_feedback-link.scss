@@ -40,6 +40,24 @@
     color: $color-yellow;
   }
 
+  &--mint {
+    background: $color-mint;
+
+    &:hover {
+      background: $color-ink;
+      color: $color-mint;
+    }
+  }
+
+  &--cream {
+    background: $color-cream;
+
+    &:hover {
+      background: $color-ink;
+      color: $color-cream;
+    }
+  }
+
   &--orange {
     background: $color-orange;
 

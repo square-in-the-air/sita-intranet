@@ -1,6 +1,6 @@
 import { buildPostCollection } from './postCollection'
 
-// Posts for the Kudos board. Same fields as the Inspo board.
+// Posts for the Kudos board. Same fields as the Latest posts.
 export const Kudos = buildPostCollection({
   slug: 'kudos',
   labels: { singular: 'Kudos post', plural: 'Kudos board' },

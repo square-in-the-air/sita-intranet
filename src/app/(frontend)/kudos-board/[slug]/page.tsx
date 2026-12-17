@@ -41,6 +41,7 @@ export default async function KudosArticlePage({ params }: { params: Promise<{ s
       author={author}
       date={formatArticleDate(article.publishedDate)}
       gallery={gallery}
+      contentFirst
       backHref="/kudos-board"
       backLabel="Back to kudos board"
     >

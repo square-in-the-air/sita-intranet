@@ -25,7 +25,7 @@ export const tickerPlaceholder = [{ text: 'Moving banner' }]
 // TODO: swap for the real Internal Comms contact (email or Teams link)
 export const askCommsHref = '#'
 
-// Body copy for the placeholder Inspo / Kudos article pages
+// Body copy for the placeholder Kudos article pages
 export const placeholderArticle = {
   date: '23.07.25',
   lead: 'Square In The Air’s team look back at the latest work and share what they learned along the way…',
