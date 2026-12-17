@@ -12,7 +12,8 @@ export const Callouts: GlobalConfig = {
   },
   admin: {
     group: 'Home page',
-    description: 'The boxes on the right of the homepage. Add a box, give it a title, some text and a link, then save.',
+    description:
+      'The boxes on the right of the homepage. Add a box, give it a title, some text and a link, then save.',
   },
   hooks: {
     afterChange: [
@@ -41,7 +42,9 @@ export const Callouts: GlobalConfig = {
           name: 'link',
           type: 'text',
           required: true,
-          admin: { description: 'Where the box goes, e.g. a form URL or a page on the Hub (/company).' },
+          admin: {
+            description: 'Where the box goes, e.g. a form URL or a page on the Hub (/company).',
+          },
         },
         {
           name: 'colour',

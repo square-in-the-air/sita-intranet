@@ -97,6 +97,7 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'home-page': HomePage;
+    'of-note': OfNote;
     hr: Hr;
     finance: Finance;
     resources: Resource;
@@ -109,6 +110,7 @@ export interface Config {
   };
   globalsSelect: {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'of-note': OfNoteSelect<false> | OfNoteSelect<true>;
     hr: HrSelect<false> | HrSelect<true>;
     finance: FinanceSelect<false> | FinanceSelect<true>;
     resources: ResourcesSelect<false> | ResourcesSelect<true>;
@@ -611,6 +613,36 @@ export interface HomePage {
   createdAt?: string | null;
 }
 /**
+ * The section above Quick links on the homepage. With no notices, the whole section is hidden.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "of-note".
+ */
+export interface OfNote {
+  id: number;
+  /**
+   * The heading above the notices. Leave blank to use “Of note”.
+   */
+  sectionTitle?: string | null;
+  /**
+   * Add as many as you like, drag to reorder. With no notices the whole section is hidden.
+   */
+  notices?:
+    | {
+        title: string;
+        text: string;
+        /**
+         * Optional. Where the notice goes, e.g. a page on the Hub (/company) or a full URL. Leave empty for a plain notice.
+         */
+        link?: string | null;
+        colour?: ('yellow' | 'orange' | 'mint' | 'cream') | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * The sections and documents on the HR page. Drag sections to reorder them, then save.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -885,6 +917,25 @@ export interface Callout {
 export interface HomePageSelect<T extends boolean = true> {
   welcomeTitle?: T;
   intro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "of-note_select".
+ */
+export interface OfNoteSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  notices?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        link?: T;
+        colour?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -40,6 +40,11 @@
     color: $color-yellow;
   }
 
+  // A notice with no link: no hover change
+  &--static {
+    pointer-events: none;
+  }
+
   &--mint {
     background: $color-mint;
 

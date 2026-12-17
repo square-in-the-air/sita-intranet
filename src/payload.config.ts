@@ -22,6 +22,7 @@ import { QuickLinks } from './globals/QuickLinks'
 import { Callouts } from './globals/Callouts'
 import { SocialLinks } from './globals/SocialLinks'
 import { HomePage } from './globals/HomePage'
+import { OfNote } from './globals/OfNote'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -51,7 +52,7 @@ export default buildConfig({
     },
   },
   collections: [Events, News, Kudos, Users, Media, People],
-  globals: [HomePage, HR, Finance, Resources, Logo, Navigation, QuickLinks, SocialLinks, Ticker, Callouts],
+  globals: [HomePage, OfNote, HR, Finance, Resources, Logo, Navigation, QuickLinks, SocialLinks, Ticker, Callouts],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

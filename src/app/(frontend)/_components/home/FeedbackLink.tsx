@@ -15,16 +15,28 @@ export function FeedbackLink({
   text,
   variant,
 }: {
-  href: string
+  // Without a link it shows as a plain notice
+  href?: string | null
   title: string
   text: string
   variant?: 'orange' | 'mint' | 'cream'
 }) {
+  const colour = variant ? ` feedback-link--${variant}` : ''
+
+  if (!href) {
+    return (
+      <div className={`feedback-link feedback-link--static${colour}`}>
+        <span className="feedback-link__title">{title}</span>
+        <span className="feedback-link__text">{text}</span>
+      </div>
+    )
+  }
+
   href = normalise(href)
   return (
     <a
       href={href}
-      className={`feedback-link${variant ? ` feedback-link--${variant}` : ''}`}
+      className={`feedback-link${colour}`}
       {...(isExternal(href) ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       <span className="feedback-link__title">{title}</span>

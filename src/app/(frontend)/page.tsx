@@ -13,10 +13,7 @@ import { toKudosItem } from './_lib/posts'
 import { getIntro } from './_lib/getIntro'
 import { getWelcomeTitle } from './_lib/getWelcomeTitle'
 import { SectionHeader } from './_components/home/SectionHeader'
-import { DateGroups } from './_components/whats-on/DateGroups'
-import { NewStarterBox } from './_components/whats-on/NewStarterBox'
-import { formatDayMonth } from './_lib/dates'
-import { getMonthCelebrations, getNewStarters } from './_lib/whatsOn'
+import { getOfNote } from './_lib/getOfNote'
 import {
   quickLinks as placeholderQuickLinks,
 } from './_components/home/placeholderData'
@@ -79,11 +76,10 @@ export default async function HomePage() {
     timeZone: 'Europe/London',
   })
 
-  const [welcomeTitle, homeIntro, starters, { monthName, birthdays, anniversaries }] = await Promise.all([
+  const [welcomeTitle, homeIntro, ofNote] = await Promise.all([
     getWelcomeTitle(),
     getIntro('home-page'),
-    getNewStarters(),
-    getMonthCelebrations(),
+    getOfNote(),
   ])
 
 
@@ -93,11 +89,11 @@ export default async function HomePage() {
 
       <section className="welcome">
         <div className="welcome__inner container">
-          <div className="welcome__text">
+          <div className="welcome__top">
             <h1 className="welcome__title">{welcomeTitle}</h1>
-            <p className="welcome__intro">{homeIntro}</p>
+            <p className="welcome__date">{today}</p>
           </div>
-          <p className="welcome__date">{today}</p>
+          <p className="welcome__intro">{homeIntro}</p>
         </div>
       </section>
 
@@ -122,41 +118,22 @@ export default async function HomePage() {
           </div>
 
           <aside className="dashboard__aside">
-            <section className="dashboard__of-note">
-              <SectionHeader title="Of note" />
-              <div className="of-note">
-                <div>
-                  <h3 className="of-note__title">New starters</h3>
-                  {starters.length === 0 ? (
-                    <p className="dashboard__empty">No new starters coming up.</p>
-                  ) : (
-                    <div className="of-note__list">
-                      {starters.map((starter) => (
-                        <NewStarterBox key={starter.id} starter={starter} />
-                      ))}
-                    </div>
-                  )}
+            {ofNote && (
+              <section className="dashboard__of-note">
+                <SectionHeader title={ofNote.sectionTitle} />
+                <div className="of-note">
+                  {ofNote.notices.map((notice) => (
+                    <FeedbackLink
+                      key={notice.id}
+                      href={notice.href}
+                      title={notice.title}
+                      text={notice.text}
+                      variant={notice.variant}
+                    />
+                  ))}
                 </div>
-                <div>
-                  <h3 className="of-note__title">{monthName} birthdays</h3>
-                  <DateGroups
-                    variant="yellow"
-                    groups={birthdays}
-                    formatLabel={(g) => formatDayMonth(g.day)}
-                    empty="No birthdays this month."
-                  />
-                </div>
-                <div>
-                  <h3 className="of-note__title">{monthName} work anniversaries</h3>
-                  <DateGroups
-                    variant="cream"
-                    groups={anniversaries}
-                    formatLabel={(g) => formatDayMonth(g.day)}
-                    empty="No work anniversaries this month."
-                  />
-                </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             <section className="dashboard__quick-links">
               <QuickLinks links={quickLinks} socials={socialLinks} />
@@ -171,7 +148,7 @@ export default async function HomePage() {
               )}
             </section>
 
-            <section>
+            <section className="dashboard__callouts">
               {callouts.map((box) => (
                 <FeedbackLink key={box.id} href={box.href} title={box.title} text={box.text} variant={box.variant} />
               ))}

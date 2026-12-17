@@ -132,6 +132,9 @@
     // Measures the width the links need on one row. Never visible.
     .header__probe {
       position: absolute;
+      // Parked off the left edge: off to the right it would make the page scroll sideways
+      top: 0;
+      left: -10000px;
       visibility: hidden;
       pointer-events: none;
       display: flex;
